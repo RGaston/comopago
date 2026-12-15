@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: build
@@ -18,9 +16,6 @@ jobs:
   web:
     name: Publicar versión web
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,12 +23,14 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: node scripts/icons.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - run: touch www/.nojekyll
+      # Publica www/ en la rama gh-pages (GitHub Pages la sirve en rgaston.github.io/comopago)
+      - uses: peaceiris/actions-gh-pages@v4
         with:
-          path: www
-      - id: deploy
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./www
+          publish_branch: gh-pages
+          force_orphan: true
 
   android:
     name: Compilar APK
