@@ -1,9 +1,9 @@
-# PagoBR · ¿Con qué pago en Brasil?
+# ¿Cómo Pago? · Con qué conviene pagar en Brasil
 
 Ponés el precio en reales y la app te dice con cuál de **tus** medios de pago (Pix desde cada app, tarjetas de crédito o débito, efectivo) te sale más barato, con cotizaciones en vivo. Sirve para varias personas a la vez (por ejemplo, vos y quien viaja con vos).
 
 - **Versión web:** https://rgaston.github.io/comopago/ (en Android/Chrome también se puede «Agregar a la pantalla principal»)
-- **App Android (APK):** https://github.com/RGaston/comopago/releases/latest/download/PagoBR.apk
+- **App Android (APK):** https://github.com/RGaston/comopago/releases/latest/download/ComoPago.apk
 
 ## Cómo calcula
 

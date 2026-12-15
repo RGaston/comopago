@@ -1,4 +1,4 @@
-/* PagoBR — ¿con qué pago en Brasil? */
+/* ¿Cómo Pago? — con qué conviene pagar en Brasil */
 {
 const WEB = 'https://rgaston.github.io/comopago/';
 
@@ -49,7 +49,7 @@ let people = load('pb-people', []);
 let S = Object.assign({}, DEF_SET, load('pb-set', {}));
 let R = load('pb-rates', null) || FALLBACK;
 let who = load('pb-who', 'all');
-let loading = false;
+let loading = false, openMore = false;
 
 /* ---------- Utilidades ---------- */
 const $ = id => document.getElementById(id);
@@ -101,6 +101,12 @@ function label(m){
   if(m.t==='pix') return `Pix con ${(PIXM[m.e]||{}).n||m.e} · desde ${m.c==='usd'?'dólares':'pesos'}`;
   return `Efectivo: ${(CASHM[m.e]||m.e).toLowerCase()}`;
 }
+function short(m){
+  if(m.t==='credit') return `Crédito ${BANKM[m.e]||m.e} · ${m.c==='usd'?'en dólares':'en pesos'}`;
+  if(m.t==='debit') return `Débito ${BANKM[m.e]||m.e} · ${m.c==='usd'?'dólares':'pesos'}`;
+  if(m.t==='pix') return `Pix ${(PIXM[m.e]||{}).n||m.e} · ${m.c==='usd'?'dólares':'pesos'}`;
+  return `Efectivo · ${m.e==='usd'?'dólares':m.e==='brl'?'reales':'pesos'}`;
+}
 const kind = m => m.t==='pix' ? 'Pix' : m.t==='cash' ? 'Efectivo' : 'Tarjeta';
 function cost(m){
   if(m.fix>0) return {pb:m.fix, live:true, how:`Usás la cotización que cargaste: ${ars(m.fix)} por real.`};
@@ -135,6 +141,7 @@ function ranking(brl){
 
 /* ---------- Vista: calcular ---------- */
 function renderCalc(){
+  $('moreBtn').hidden = true;
   const brl = num($('brl').value);
   $('usd').textContent = usd(brl/R.brlusd);
   $('arsRef').textContent = ars(R.mep/R.brlusd);
@@ -148,26 +155,31 @@ function renderCalc(){
   $('who').innerHTML = people.length>1 ? [['all','Todos']].concat(people.map(p=>[p.id,p.name])).map(([v,t])=>`<button data-who="${esc(v)}" aria-pressed="${v===who}">${esc(t)}</button>`).join('') : '';
   const all = ranking(brl), list = all.filter(x=>who==='all'||x.p.id===who);
   if(!list.length){ $('best').hidden=true; $('rank').innerHTML=`<li class="empty" style="display:block"><p>Todavía no cargaste medios de pago.</p><button class="primary" data-act="people">Ir a Personas</button></li>`; return; }
-  const b = list[0], w = list[list.length-1], many = people.length>1;
+  const b = list[0], w = list[list.length-1], many = people.length>1, TOP = 3;
+  if(brl<=0){ $('best').hidden=true; $('moreBtn').hidden=true; $('rank').innerHTML='<li class="empty" style="display:block"><p>Escribí el precio en reales y te digo con qué conviene pagar.</p></li>'; return; }
   $('best').hidden = false;
-  $('best').innerHTML = `<div class="k">${many&&who==='all'?'Conviene que pague':'La forma más barata'}</div>
-    <div class="n">${many&&who==='all'?esc(b.p.name)+' · ':''}${esc(label(b.m))}</div>
+  $('best').innerHTML = `<div class="k">${many&&who==='all'?'Conviene que pague':'Conviene pagar con'}</div>
+    <div class="n">${many&&who==='all'?esc(b.p.name)+' · ':''}${esc(short(b.m))}</div>
     <div class="t">${ars(b.tot)}</div>
-    <div class="s">≈ ${usd(b.tot/usdVal())} · ${ars(b.pb)} por real${list.length>1?` · ahorrás ${ars(w.tot-b.tot)} frente a la opción más cara`:''}</div>`;
+    <div class="s">≈ ${usd(b.tot/usdVal())} · ${ars(b.pb)} por real${list.length>1?` · ahorrás ${ars(w.tot-b.tot)} vs. la más cara`:''}</div>`;
   $('rank').innerHTML = list.map((x,i)=>{ const d=x.tot-b.tot;
-    return `<li class="${i?'':'win'}" data-i="${all.indexOf(x)}" tabindex="0" role="button">
+    return `<li class="${i?'':'win'}${i>=TOP?' more':''}" data-i="${all.indexOf(x)}" tabindex="0" role="button" aria-label="${esc(label(x.m))}">
       <span class="pos">${i+1}</span>
-      <span class="nm">${many?`<span class="tag who">${esc(x.p.name)}</span>`:''}${esc(label(x.m))}<span class="tag ${x.live?'live':'est'}">${x.live?'En vivo':'Estimado'}</span></span>
+      <span class="nm">${esc(short(x.m))}</span>
       <span class="tot">${ars(x.tot)}</span>
-      <span class="sub">${kind(x.m)} · ${ars(x.pb)} por real</span>
-      <span class="sub2">${d>0.005?`<span class="diff">+${ars(d)} (+${fmt(d/b.tot*100,1)}%)</span>`:usd(x.tot/usdVal())}</span>
+      <span class="sub">${many?`<b class="pn">${esc(x.p.name)}</b> · `:''}${ars(x.pb)} por real <span class="tag ${x.live?'live':'est'}">${x.live?'En vivo':'Estimado'}</span></span>
+      <span class="sub2">${d>0.005?`<span class="diff">+${fmt(d/b.tot*100,1)}%</span>`:usd(x.tot/usdVal())}</span>
       <span class="bar"><i style="width:${(x.tot/w.tot*100).toFixed(1)}%"></i></span></li>`; }).join('');
+  const extra = list.length - TOP;
+  $('moreBtn').hidden = extra<=0;
+  $('rank').classList.toggle('open', openMore);
+  $('moreBtn').textContent = openMore ? 'Mostrar solo las 3 mejores' : `Ver ${extra} opci${extra===1?'ón':'ones'} más`;
   $('rank')._all = all;
 }
 function openDetail(x){
   const m = x.m;
   dlg(label(m), `<p class="lead">${esc(x.p.name)} · ${kind(m)}</p><p>${esc(x.how)}</p>
-    <p><b>${ars(x.pb)}</b> por real → <b>${ars(x.tot)}</b> en total.</p>
+    <p><b>${ars(x.pb)}</b> por real → <b>${ars(x.tot)}</b> en total (≈ ${usd(x.tot/usdVal())}).</p>
     <div class="f"><label for="fix">Pesos por real que te muestra la app (opcional)</label><input id="fix" inputmode="decimal" placeholder="Vacío = usar el cálculo" value="${m.fix>0?esc(fmt(m.fix,2)):''}"><small>Simulá un pago en la app y copiá cuántos pesos te cobra por cada real. Pisa el cálculo hasta que lo borres.</small></div>`,
     [['Borrar dato','',()=>{delete m.fix;persist();renderAll();}],['Guardar','primary',()=>{const v=num($('fix').value); if(v>0) m.fix=v; else delete m.fix; persist(); renderAll();}]]);
 }
@@ -273,17 +285,16 @@ function route(){
 function renderAll(){ renderCalc(); renderPeople(); renderRates(); }
 
 /* ---------- Eventos ---------- */
-$('chips').innerHTML = [10,25,50,100,250,500,1000].map(v=>`<button data-v="${v}">R$ ${fmt(v)}</button>`).join('');
-$('brl').value = load('pb-brl','100');
+$('brl').value = load('pb-brl','');
 $('disc').value = load('pb-disc','0');
 $('brl').addEventListener('input', ()=>{ save('pb-brl',$('brl').value); renderCalc(); });
 $('disc').addEventListener('input', ()=>{ save('pb-disc',$('disc').value); renderCalc(); });
-$('chips').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; $('brl').value=b.dataset.v; save('pb-brl',b.dataset.v); renderCalc(); });
 $('who').addEventListener('click', e=>{ const b=e.target.closest('[data-who]'); if(!b) return; who=b.dataset.who; save('pb-who',who); renderCalc(); });
 const pick = e => { const li=e.target.closest('li[data-i]'); if(li) openDetail($('rank')._all[+li.dataset.i]); };
 $('rank').addEventListener('click', e=>{ const a=e.target.closest('[data-act]'); if(a){ a.dataset.act==='wizard' ? openWizard() : (location.hash='#people'); return; } pick(e); });
 $('rank').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(e); } });
 $('refresh').addEventListener('click', getRates);
+$('moreBtn').addEventListener('click', ()=>{ openMore=!openMore; renderCalc(); });
 $('addPerson').addEventListener('click', ()=>openWizard());
 $('importBtn').addEventListener('click', ()=>importDialog(''));
 $('people').addEventListener('click', e=>{

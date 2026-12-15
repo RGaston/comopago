@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PagoBR · ¿Con qué pago en Brasil?</title>
-<meta name="description" content="Poné el precio en reales y PagoBR te dice con cuál de tus medios de pago (Pix, tarjetas, efectivo) te sale más barato, con cotizaciones en vivo.">
-<meta name="theme-color" content="#e3120b">
+<title>¿Cómo Pago? · En Brasil, pagá con lo que más conviene</title>
+<meta name="description" content="Poné el precio en reales y ¿Cómo Pago? te dice con cuál de tus medios de pago (Pix, tarjetas, efectivo) te sale más barato, con cotizaciones en vivo.">
+<meta name="theme-color" content="#1f3b5c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo">R$</span><b>PagoBR</b></div>
+  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><span>¿Cómo Pago?</span></div>
   <button id="refresh" class="ghost" aria-label="Actualizar cotizaciones"><span id="rateAge">Cargando cotizaciones…</span> ↻</button>
 </header>
 
@@ -23,20 +23,21 @@
   <!-- CALCULAR -->
   <section id="v-calc" class="view">
     <div class="price">
-      <label for="brl">¿Cuánto sale en reales?</label>
-      <div class="amt"><span>R$</span><input id="brl" type="text" inputmode="decimal" autocomplete="off" value="100"></div>
-      <div class="chips" id="chips"></div>
-      <details class="pixdisc"><summary>¿Hay descuento por pagar con Pix o efectivo?</summary>
+      <label for="brl">Precio en reales</label>
+      <div class="amt"><span>R$</span><input id="brl" type="text" inputmode="decimal" autocomplete="off" placeholder="0" enterkeyhint="done"></div>
+      <details class="pixdisc"><summary>¿Descuento por pagar con Pix o efectivo?</summary>
         <div class="f"><label for="disc">Descuento %</label><input id="disc" type="text" inputmode="decimal" value="0"></div>
       </details>
-      <div class="eq"><div><small>En dólares</small><b id="usd">—</b></div><div><small>Un real hoy (MEP)</small><b id="arsRef">—</b></div></div>
+      <div class="conv"><span>En dólares: <b id="usd">—</b></span><span>R$ 1 = <b id="arsRef">—</b> (MEP)</span></div>
     </div>
 
     <div class="best" id="best" aria-live="polite"></div>
 
     <div class="who" id="who"></div>
     <ol class="rank" id="rank"></ol>
-    <p class="note">«En vivo»: usa la cotización actual de esa app o del dólar que corresponde. «Estimado»: la app no publica su tasa; tocá el medio de pago y anotá los pesos por real que te muestra la app para que el cálculo sea exacto.</p>
+    <button class="moreBtn" id="moreBtn" hidden></button>
+    <details class="help"><summary>¿Qué significa «En vivo» y «Estimado»?</summary>
+      <p>«En vivo» usa la cotización de este momento de esa app o del dólar que corresponde. «Estimado»: la app no publica su tasa. Tocá la opción y anotá los pesos por real que te muestra la app para que el cálculo sea exacto.</p></details>
   </section>
 
   <!-- PERSONAS -->
@@ -61,7 +62,7 @@
     <div class="acts"><button id="resetSet">Restaurar supuestos</button></div>
     <h2>Fuentes</h2>
     <p class="lead">Dólares: <a href="https://dolarapi.com" target="_blank" rel="noopener">DolarApi</a>. Real: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>. Apps cripto y bancos: <a href="https://criptoya.com" target="_blank" rel="noopener">CriptoYa</a>. No es asesoramiento financiero.</p>
-    <p class="lead">Versión web: <a id="webLink" href="https://rgaston.github.io/comopago/" target="_blank" rel="noopener">rgaston.github.io/comopago</a> · App Android: <a href="https://github.com/RGaston/comopago/releases/latest/download/PagoBR.apk" target="_blank" rel="noopener">descargar APK</a></p>
+    <p class="lead">Versión web: <a id="webLink" href="https://rgaston.github.io/comopago/" target="_blank" rel="noopener">rgaston.github.io/comopago</a> · App Android: <a href="https://github.com/RGaston/comopago/releases/latest/download/ComoPago.apk" target="_blank" rel="noopener">descargar APK</a></p>
   </section>
 </main>
 

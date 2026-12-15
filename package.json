@@ -2,7 +2,7 @@
   "name": "comopago",
   "version": "1.0.0",
   "private": true,
-  "description": "PagoBR: ¿con qué medio de pago conviene pagar en Brasil?",
+  "description": "¿Cómo Pago?: con qué medio de pago conviene pagar en Brasil?",
   "type": "module",
   "scripts": {
     "icons": "node scripts/icons.mjs",

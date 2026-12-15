@@ -47,7 +47,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node scripts/icons.mjs
       - run: npx cap add android
-      - run: npx capacitor-assets generate --android --iconBackgroundColor '#e3120b' --splashBackgroundColor '#e3120b'
+      - run: npx capacitor-assets generate --android --iconBackgroundColor '#dbe8f3' --splashBackgroundColor '#dbe8f3'
       - run: npx cap sync android
       - name: Clave de firma fija (para poder actualizar sin desinstalar)
         run: |
@@ -58,17 +58,17 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../PagoBR.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../ComoPago.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: PagoBR-apk
-          path: PagoBR.apk
+          name: ComoPago-apk
+          path: ComoPago.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: PagoBR 1.0.${{ github.run_number }}
+          name: Cómo Pago 1.0.${{ github.run_number }}
           make_latest: true
-          files: PagoBR.apk
+          files: ComoPago.apk
           body: |
-            Descargá **PagoBR.apk** desde Android y abrilo para instalar (si te lo pide, permití instalar apps de esta fuente).
+            Descargá **ComoPago.apk** desde Android y abrilo para instalar (si te lo pide, permití instalar apps de esta fuente).
             Versión web: https://rgaston.github.io/comopago/
