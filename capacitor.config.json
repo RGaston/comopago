@@ -1,0 +1,6 @@
+{
+  "appId": "ar.rgaston.pagobr",
+  "appName": "PagoBR",
+  "webDir": "www",
+  "android": { "backgroundColor": "#ffffff" }
+}

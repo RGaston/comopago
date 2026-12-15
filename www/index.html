@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PagoBR · ¿Con qué pago en Brasil?</title>
+<meta name="description" content="Poné el precio en reales y PagoBR te dice con cuál de tus medios de pago (Pix, tarjetas, efectivo) te sale más barato, con cotizaciones en vivo.">
+<meta name="theme-color" content="#e3120b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">R$</span><b>PagoBR</b></div>
+  <button id="refresh" class="ghost" aria-label="Actualizar cotizaciones"><span id="rateAge">Cargando cotizaciones…</span> ↻</button>
+</header>
+
+<main>
+  <!-- CALCULAR -->
+  <section id="v-calc" class="view">
+    <div class="price">
+      <label for="brl">¿Cuánto sale en reales?</label>
+      <div class="amt"><span>R$</span><input id="brl" type="text" inputmode="decimal" autocomplete="off" value="100"></div>
+      <div class="chips" id="chips"></div>
+      <details class="pixdisc"><summary>¿Hay descuento por pagar con Pix o efectivo?</summary>
+        <div class="f"><label for="disc">Descuento %</label><input id="disc" type="text" inputmode="decimal" value="0"></div>
+      </details>
+      <div class="eq"><div><small>En dólares</small><b id="usd">—</b></div><div><small>Un real hoy (MEP)</small><b id="arsRef">—</b></div></div>
+    </div>
+
+    <div class="best" id="best" aria-live="polite"></div>
+
+    <div class="who" id="who"></div>
+    <ol class="rank" id="rank"></ol>
+    <p class="note">«En vivo»: usa la cotización actual de esa app o del dólar que corresponde. «Estimado»: la app no publica su tasa; tocá el medio de pago y anotá los pesos por real que te muestra la app para que el cálculo sea exacto.</p>
+  </section>
+
+  <!-- PERSONAS -->
+  <section id="v-people" class="view" hidden>
+    <h1>Quiénes viajan</h1>
+    <p class="lead">Cada persona carga sus medios de pago. La app compara todos y te dice quién conviene que pague y con qué.</p>
+    <div id="people"></div>
+    <div class="acts">
+      <button class="primary" id="addPerson">Agregar persona</button>
+      <button id="importBtn">Importar perfil de un amigo</button>
+    </div>
+  </section>
+
+  <!-- COTIZACIONES -->
+  <section id="v-rates" class="view" hidden>
+    <h1>Cotizaciones en vivo</h1>
+    <p class="lead" id="ratesInfo"></p>
+    <div id="rates"></div>
+    <h2>Supuestos del cálculo</h2>
+    <p class="lead">Lo que no se publica en ningún lado. Ajustalo si sabés el dato exacto.</p>
+    <div class="grid" id="settings"></div>
+    <div class="acts"><button id="resetSet">Restaurar supuestos</button></div>
+    <h2>Fuentes</h2>
+    <p class="lead">Dólares: <a href="https://dolarapi.com" target="_blank" rel="noopener">DolarApi</a>. Real: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>. Apps cripto y bancos: <a href="https://criptoya.com" target="_blank" rel="noopener">CriptoYa</a>. No es asesoramiento financiero.</p>
+    <p class="lead">Versión web: <a id="webLink" href="https://rgaston.github.io/comopago/" target="_blank" rel="noopener">rgaston.github.io/comopago</a> · App Android: <a href="https://github.com/RGaston/comopago/releases/latest/download/PagoBR.apk" target="_blank" rel="noopener">descargar APK</a></p>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <a href="#calc" data-v="calc">Calcular</a>
+  <a href="#people" data-v="people">Personas</a>
+  <a href="#rates" data-v="rates">Cotizaciones</a>
+</nav>
+
+<!-- Asistente para cargar medios de pago -->
+<div class="sheet" id="wizard" hidden role="dialog" aria-modal="true" aria-labelledby="wzTitle">
+  <div class="sheet-in">
+    <div class="wz-head"><span id="wzStep"></span><button class="ghost" id="wzClose" aria-label="Cerrar">✕</button></div>
+    <h2 id="wzTitle"></h2>
+    <p class="lead" id="wzHelp"></p>
+    <div id="wzBody"></div>
+    <div class="wz-foot"><button id="wzBack">Atrás</button><button class="primary" id="wzNext">Siguiente</button></div>
+  </div>
+</div>
+
+<!-- Diálogo genérico -->
+<div class="sheet" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="sheet-in">
+    <div class="wz-head"><span></span><button class="ghost" id="dlgClose" aria-label="Cerrar">✕</button></div>
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody"></div>
+    <div class="wz-foot" id="dlgFoot"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
