@@ -33,8 +33,13 @@ jobs:
           force_orphan: true
 
   android:
-    name: Compilar APK
+    name: Compilar Android (APK y AAB)
     runs-on: ubuntu-latest
+    env:
+      # La clave de subida a Play Store se guarda como secreto del repositorio (nunca en el código)
+      HAS_UPLOAD_KEY: ${{ secrets.UPLOAD_KEYSTORE != '' }}
+      VERSION_CODE: ${{ github.run_number }}
+      VERSION_NAME: 1.1.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,28 +52,57 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node scripts/icons.mjs
       - run: npx cap add android
-      - run: npx capacitor-assets generate --android --iconBackgroundColor '#dbe8f3' --splashBackgroundColor '#dbe8f3'
+      - run: npx capacitor-assets generate --android --iconBackgroundColor '#1f3b5c' --iconBackgroundColorDark '#1f3b5c' --splashBackgroundColor '#1f3b5c' --splashBackgroundColorDark '#1f3b5c'
       - run: npx cap sync android
-      - name: Clave de firma fija (para poder actualizar sin desinstalar)
+      - run: node scripts/android-icons.mjs
+      - name: Número de versión
+        run: |
+          sed -i -E "s/versionCode [0-9]+/versionCode ${VERSION_CODE}/; s/versionName \"[^\"]*\"/versionName \"${VERSION_NAME}\"/" android/app/build.gradle
+          grep -E "applicationId|versionCode|versionName" android/app/build.gradle
+          grep -E "targetSdkVersion|compileSdkVersion" android/variables.gradle
+
+      - name: Compilar firmado para Play Store
+        if: env.HAS_UPLOAD_KEY == 'true'
+        env:
+          UPLOAD_KEYSTORE: ${{ secrets.UPLOAD_KEYSTORE }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          echo "$UPLOAD_KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
+            -Pandroid.injected.signing.store.password="$UPLOAD_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias=upload \
+            -Pandroid.injected.signing.key.password="$UPLOAD_KEYSTORE_PASSWORD"
+          cp app/build/outputs/bundle/release/app-release.aab ../ComoPago.aab
+          cp app/build/outputs/apk/release/app-release.apk ../ComoPago.apk
+          rm -f "$RUNNER_TEMP/upload.jks"
+
+      - name: Compilar versión de prueba (sin clave de Play Store)
+        if: env.HAS_UPLOAD_KEY != 'true'
         run: |
           mkdir -p ~/.android
           base64 -d android-signing.keystore.b64 > ~/.android/debug.keystore
-      - name: Compilar
-        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../ComoPago.apk
+
       - uses: actions/upload-artifact@v4
         with:
-          name: ComoPago-apk
-          path: ComoPago.apk
+          name: ComoPago-android
+          path: |
+            ComoPago.apk
+            ComoPago.aab
+          if-no-files-found: ignore
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Cómo Pago 1.0.${{ github.run_number }}
+          tag_name: v${{ env.VERSION_NAME }}
+          name: Cómo Pago ${{ env.VERSION_NAME }}
           make_latest: true
           files: ComoPago.apk
           body: |
             Descargá **ComoPago.apk** desde Android y abrilo para instalar (si te lo pide, permití instalar apps de esta fuente).
+            El archivo para Google Play (ComoPago.aab) está en los archivos de la compilación en GitHub Actions.
             Versión web: https://rgaston.github.io/comopago/

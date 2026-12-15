@@ -1,6 +1,15 @@
 {
-  "appId": "ar.rgaston.pagobr",
+  "appId": "ar.rgaston.comopago",
   "appName": "Cómo Pago",
   "webDir": "www",
-  "android": { "backgroundColor": "#f6f8fa" }
+  "android": {
+    "backgroundColor": "#f6f8fa"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DEFAULT",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }

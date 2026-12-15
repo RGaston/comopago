@@ -9,12 +9,12 @@
     "serve": "npx --yes http-server www -p 8080 -c-1"
   },
   "dependencies": {
-    "@capacitor/android": "^7.4.0",
-    "@capacitor/core": "^7.4.0"
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1"
   },
   "devDependencies": {
-    "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^7.4.0",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1",
     "sharp": "^0.34.0"
   }
 }

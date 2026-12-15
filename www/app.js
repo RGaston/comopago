@@ -323,6 +323,8 @@ window.addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && Date.now()-R.at>5*60000) getRates(); });
 setInterval(()=>{ if(!document.hidden) getRates(); }, 5*60000);
 
+const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+if(isNative) $('apkLink').remove(); // las actualizaciones de la app instalada llegan por la tienda
 const importing = location.hash.includes('import=');
 route(); renderAll(); getRates();
 if(!people.length && !importing) openWizard();

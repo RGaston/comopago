@@ -1,19 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#dbe8f3"/>
-  <g id="bill">
-    <rect x="70" y="112" width="400" height="240" rx="26" fill="#7fa7c9" transform="rotate(-9 270 232)"/>
-    <rect x="88" y="130" width="364" height="204" rx="16" fill="none" stroke="#fff" stroke-width="4" opacity=".6" transform="rotate(-9 270 232)"/>
-    <rect x="56" y="136" width="400" height="240" rx="26" fill="#2f6f55"/>
-    <rect x="74" y="154" width="364" height="204" rx="16" fill="none" stroke="#e3c565" stroke-width="5" opacity=".85"/>
-    <path d="M256 176 L384 256 L256 336 L128 256 Z" fill="#e3c565"/>
-    <circle cx="256" cy="256" r="64" fill="#1f3b5c"/>
-    <path d="M232 236 a24 24 0 1 1 36 21 q-12 7 -12 21 v5" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="256" cy="302" r="8.5" fill="#fff"/>
-    <g fill="none" stroke="#e3c565" stroke-width="3" opacity=".7">
-      <ellipse cx="118" cy="256" rx="16" ry="56"/><ellipse cx="118" cy="256" rx="8" ry="40"/>
-      <ellipse cx="394" cy="256" rx="16" ry="56"/><ellipse cx="394" cy="256" rx="8" ry="40"/>
-    </g>
-    <rect x="96" y="174" width="44" height="12" rx="6" fill="#e3c565"/>
-    <rect x="372" y="326" width="44" height="12" rx="6" fill="#e3c565"/>
+  <rect width="512" height="512" fill="#1f3b5c"/>
+  <g transform="rotate(14 256 256)"><rect x="60" y="130" width="430" height="250" rx="26" fill="#7fa7c9"/></g>
+  <g transform="rotate(-16 256 256)">
+    <rect x="22" y="128" width="468" height="256" rx="28" fill="#2f6f55"/>
+    <rect x="40" y="146" width="432" height="220" rx="16" fill="none" stroke="#e3c565" stroke-width="6" opacity=".85"/>
+    <path d="M256 162 L432 256 L256 350 L80 256 Z" fill="#e3c565"/>
   </g>
+  <g stroke="#e3c565" stroke-width="10" stroke-linecap="round" opacity=".7"><path d="M60 410 h70"/><path d="M40 440 h44"/><path d="M400 86 h64"/></g>
+  <circle cx="256" cy="256" r="80" fill="#1f3b5c"/>
+  <path d="M227 232 a29 29 0 1 1 44 26 q-15 9 -15 26 v5" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="312" r="11" fill="#fff"/>
 </svg>

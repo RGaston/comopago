@@ -22,7 +22,7 @@ Fuentes: [DolarApi](https://dolarapi.com), [ExchangeRate-API](https://www.exchan
 - `www/`: la app (HTML, CSS y JS sin dependencias). Es la misma para la web y para Android.
 - `capacitor.config.json`: empaqueta `www/` como app Android con Capacitor.
 - `.github/workflows/build.yml`: en cada cambio publica la web en GitHub Pages y compila la APK, que sube a *Releases*.
-- `android-signing.keystore.b64`: clave de firma fija para que las actualizaciones se instalen encima de la anterior. Es solo para uso personal; para publicar en Google Play hay que usar una clave privada propia.
+- `android-signing.keystore.b64`: clave de las versiones de prueba (cuando no hay clave de Play Store cargada).
 
 ## Probar en la compu
 
@@ -31,3 +31,13 @@ npm install
 npm run icons
 npm run serve   # http://localhost:8080
 ```
+
+## Google Play
+
+Todo lo necesario para publicar está en [`play-store/`](play-store/):
+
+- [`GUIA.md`](play-store/GUIA.md): pasos y respuestas para cada formulario de Play Console.
+- [`ficha.md`](play-store/ficha.md): textos de la ficha.
+- [`graficos/`](play-store/graficos/): ícono, gráfico destacado y capturas.
+
+La app firmada para Play Store (`ComoPago.aab`) se compila sola cuando el repositorio tiene los secretos `UPLOAD_KEYSTORE` y `UPLOAD_KEYSTORE_PASSWORD`. La clave de subida nunca se guarda en el código.
