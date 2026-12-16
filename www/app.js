@@ -1,6 +1,6 @@
 /* ¿Cómo Pago? — con qué conviene pagar en Brasil */
 {
-const WEB = 'https://rgaston.github.io/comopago/';
+const WEB = 'https://rgaston.github.io/comopago/'; // calculadora web: abre los perfiles compartidos (#import=)
 
 /* ---------- Catálogo ---------- */
 const BANKS = [['bna','Banco Nación'],['galicia','Galicia'],['santander','Santander'],['bbva','BBVA'],['macro','Macro'],['bapro','Banco Provincia'],['ciudad','Banco Ciudad'],['icbc','ICBC'],['supervielle','Supervielle'],['hipotecario','Hipotecario'],['brubank','Brubank'],['mp','Mercado Pago'],['naranjax','Naranja X'],['uala','Ualá'],['otro','Otro banco']];

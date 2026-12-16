@@ -60,6 +60,6 @@ Las capturas usan personas de ejemplo (Sofía y Martín) y cotizaciones reales d
 
 - **Categoría:** Viajes y guías
 - **Etiquetas sugeridas:** Viajes, Conversor de moneda
-- **Email de contacto:** el tuyo (Google lo muestra públicamente)
-- **Sitio web:** https://rgaston.github.io/comopago/
-- **Política de privacidad:** https://rgaston.github.io/comopago/privacidad.html
+- **Email de contacto:** contacto@grat.com.ar (Google lo muestra públicamente)
+- **Sitio web:** https://grat.com.ar/comopago/
+- **Política de privacidad:** https://grat.com.ar/comopago/privacidad/

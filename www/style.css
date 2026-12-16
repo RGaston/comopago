@@ -1,3 +1,5 @@
+@font-face{font-family:"Nunito";src:url("fuentes/nunito-latin.woff2") format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url("fuentes/nunitosans-latin.woff2") format("woff2");font-weight:400 800;font-display:swap}
 /* Colores: Argentina (celeste, sol) + Brasil (verde, amarillo, azul), en tonos sobrios */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8fa,#0e1822);--card:light-dark(#fff,#142231);--ink:light-dark(#16222e,#e8eef4);--mute:light-dark(#5c6b78,#93a4b4);

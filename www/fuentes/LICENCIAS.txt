@@ -1,0 +1,12 @@
+Tipografías incluidas en la app (no se descarga nada de Google al usarla)
+
+Nunito
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
+Nunito Sans
+Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans)
+
+Ambas se distribuyen bajo la SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+
+Archivos obtenidos de Google Fonts (subconjunto latino, formato woff2).

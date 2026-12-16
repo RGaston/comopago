@@ -2,8 +2,11 @@
 
 Ponés el precio en reales y la app te dice con cuál de **tus** medios de pago (Pix desde cada app, tarjetas de crédito o débito, efectivo) te sale más barato, con cotizaciones en vivo. Sirve para varias personas a la vez (por ejemplo, vos y quien viaja con vos).
 
+- **Página de la app:** https://grat.com.ar/comopago/ · **Política de privacidad:** https://grat.com.ar/comopago/privacidad/
 - **Versión web:** https://rgaston.github.io/comopago/ (en Android/Chrome también se puede «Agregar a la pantalla principal»)
 - **App Android (APK):** https://github.com/RGaston/comopago/releases/latest/download/ComoPago.apk
+
+Una app de [GRAT](https://grat.com.ar) · contacto@grat.com.ar
 
 ## Cómo calcula
 

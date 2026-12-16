@@ -6,29 +6,19 @@ Todo lo técnico ya está listo: la app apunta a Android 16 (API 36), como exige
 
 ---
 
-## Paso 1 · Cargar la clave de firma en GitHub (5 min)
+## Paso 1 · Clave de firma en GitHub ✅ (hecho el 15/12/2026)
 
-La clave de subida (`upload-keystore.jks`) y su contraseña te llegaron por el chat. **Guardalas en un lugar seguro y no las compartas.** Si las perdés, se pueden reemplazar desde Play Console, pero es un trámite con Google.
+Los secretos `UPLOAD_KEYSTORE` y `UPLOAD_KEYSTORE_PASSWORD` ya están cargados. Cada cambio que se sube a GitHub arma un `ComoPago.aab` firmado: está en [Actions](https://github.com/RGaston/comopago/actions/workflows/build.yml) → la última ejecución → **Artifacts** → **ComoPago-android**.
 
-1. Entrá a https://github.com/RGaston/comopago/settings/secrets/actions
-2. Tocá **New repository secret** y creá estos dos:
+Guardá la clave (`upload-keystore.jks`) y su contraseña en un lugar seguro y no las compartas.
 
-| Name | Secret (valor) |
-|---|---|
-| `UPLOAD_KEYSTORE` | todo el contenido del archivo `UPLOAD_KEYSTORE.txt` |
-| `UPLOAD_KEYSTORE_PASSWORD` | el contenido de `UPLOAD_KEYSTORE_PASSWORD.txt` |
+## Paso 2 · Cuenta de desarrollador ✅ (creada)
 
-3. Entrá a https://github.com/RGaston/comopago/actions/workflows/build.yml, tocá **Run workflow** y después **Run workflow** otra vez.
-4. Cuando termine (unos 5 minutos, con tilde verde), entrá a esa ejecución y abajo, en **Artifacts**, descargá **ComoPago-android**. Adentro está `ComoPago.aab`: ese es el archivo que se sube a Google Play.
+Cuenta personal a nombre de **GRAT**. Antes de poder crear la app, falta:
 
-Desde ese momento, la APK de *Releases* también sale firmada con esta clave.
-
-## Paso 2 · Crear la cuenta de desarrollador (una vez)
-
-1. Entrá a https://play.google.com/console/signup con tu cuenta de Google.
-2. Elegí **Cuenta personal**.
-3. Pagá el registro único de **USD 25**.
-4. Verificá tu identidad con documento, como te pida Google. Puede tardar unos días.
+1. Que Google apruebe la identidad.
+2. Verificar un celular Android con la app **Play Console**.
+3. Verificar el teléfono.
 
 ## Paso 3 · Crear la app en Play Console
 
@@ -45,17 +35,17 @@ Respuestas para cada formulario:
 
 | Formulario | Respuesta |
 |---|---|
-| **Política de privacidad** | `https://rgaston.github.io/comopago/privacidad.html` |
+| **Política de privacidad** | `https://grat.com.ar/comopago/privacidad/` |
 | **Acceso a la app** | Toda la funcionalidad está disponible sin restricciones (no hay login). |
 | **Anuncios** | No, mi app no contiene anuncios. |
-| **Clasificación del contenido** | Email tuyo → Categoría: **Todas las demás categorías de apps** (utilidad). Respondé **No** a todo (violencia, sexo, drogas, apuestas, interacción entre usuarios, compras, ubicación). Resultado esperado: apto para todo público. |
+| **Clasificación del contenido** | `contacto@grat.com.ar` → Categoría: **Todas las demás categorías de apps** (utilidad). Respondé **No** a todo (violencia, sexo, drogas, apuestas, interacción entre usuarios, compras, ubicación). Resultado esperado: apto para todo público. |
 | **Público objetivo** | **18 años o más**. No está dirigida a niños. |
 | **Apps de noticias** | No. |
 | **Seguridad de los datos** | ¿Recopila o comparte datos de usuario? **No**. Los datos se procesan solo en el dispositivo y no se envían a ningún servidor. |
 | **Apps gubernamentales** | No. |
 | **Funciones financieras** | **Mi app no ofrece ninguna de estas funciones financieras**. Solo muestra información y cálculos; no mueve dinero, no da préstamos ni es una billetera. |
 | **Salud** | Mi app no tiene funciones de salud. |
-| **Categoría y datos de contacto** | Categoría **Viajes y guías**, tu email y el sitio web `https://rgaston.github.io/comopago/`. |
+| **Categoría y datos de contacto** | Categoría **Viajes y guías**, `contacto@grat.com.ar` y el sitio web `https://grat.com.ar/comopago/`. |
 | **Ficha de Play Store** | Textos e imágenes de `ficha.md` y la carpeta `graficos`. |
 
 ## Paso 5 · Prueba cerrada (obligatoria en cuentas personales nuevas)
@@ -81,6 +71,6 @@ Google exige que las cuentas personales creadas después del 13/11/2023 hagan un
 
 ## Antes de empezar, tené en cuenta
 
-- **Cambió el identificador de la app** (`ar.rgaston.comopago`). Este identificador no se puede cambiar después de publicar. La APK que tenés instalada usaba otro, así que **desinstalala** antes de instalar la versión nueva o la de Play Store. Vas a tener que volver a cargar tus medios de pago.
+- **El identificador de la app es `ar.com.grat.comopago`**. No se puede cambiar después de publicar. La APK que tenés instalada usaba otro, así que **desinstalala** antes de instalar la versión nueva o la de Play Store. Vas a tener que volver a cargar tus medios de pago.
 - **La APK de prueba** que se baja de GitHub no se puede instalar encima de la versión de Play Store, porque las firma otra clave. Una vez publicada, usá solo la de Play Store.
 - **Las capturas** de la ficha muestran personas de ejemplo y cotizaciones del 15/12/2026. Si querés, podés reemplazarlas por capturas tuyas.
