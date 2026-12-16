@@ -106,14 +106,20 @@ td small{display:block;color:var(--mute);font:12px var(--txt)}
 /* Hojas y diálogos */
 .sheet{position:fixed;inset:0;z-index:10;background:rgba(10,20,30,.5);display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.sheet-in{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 16px calc(16px + var(--sab))}
+.sheet-in{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 16px 0}
 @media(min-width:700px){.sheet{align-items:center}.sheet-in{border-radius:20px}}
 .wz-head{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px}
-.wz-foot{display:flex;justify-content:space-between;gap:8px;margin-top:14px;position:sticky;bottom:0;background:var(--bg);padding-top:10px}
+.wz-foot{display:flex;justify-content:space-between;gap:8px;margin-top:14px;position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(16px + var(--sab))}
 .opt{border-bottom:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
 .opt .on{font-weight:700}
 .opt .vs{display:flex;gap:6px;flex-wrap:wrap}
 .opt .vs button{min-height:38px;font-size:14px;border-radius:19px}
+/* En el celular, si hay medios con dos variantes, toda la lista va igual: nombre arriba y dos botones parejos abajo */
+@media(max-width:559px){
+  #wzBody:has(button + button) .opt{display:grid;grid-template-columns:minmax(0,1fr)}
+  #wzBody:has(button + button) .vs{display:grid;grid-template-columns:1fr 1fr}
+  #wzBody:has(button + button) .vs button{padding:4px 8px}
+}
 .opt .vs button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
 textarea{width:100%;min-height:90px;font:14px ui-monospace,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
 .toast{position:fixed;left:50%;bottom:calc(76px + var(--sab));transform:translateX(-50%);background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;font-size:14px}

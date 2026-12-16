@@ -14,7 +14,7 @@ const PIX = [
   ['wallbit','Wallbit','wallbit',null,true],
   ['eldorado','El Dorado','eldoradop2p',null,true],
   ['fiwind','Fiwind','fiwind',null,true],
-  ['mp','Mercado Pago',null,null,false,'cripto',1.5],
+  ['mp','Mercado Pago',null,null,true,'cripto',1.5],
   ['prex','Prex',null,null,true,'mep',2],
   ['otra','Otra app',null,null,true,'mep',2]
 ].map(([k,n,cy,cyb,usd,base,x])=>({k,n,cy,cyb,usd,base,x:x||0}));
@@ -119,7 +119,7 @@ function cost(m){
   if(m.t==='pix'){
     const a = PIXM[m.e] || PIXM.otra;
     const bpu = (a.cyb && R.usdtBrl && R.usdtBrl[a.cyb]) || R.usdtBrlMkt || R.brlusd;
-    if(m.c==='usd') return {pb:uv/bpu*(1+S.pix/100), live:true, how:`Tus dólares (${ars(uv)} c/u, dólar ${USDV[S.usdVal]}) se convierten a R$ ${fmt(bpu,3)} cada uno, más ${fmt(S.pix,1)}% estimado de la app.`};
+    if(m.c==='usd') return {pb:uv/bpu*(1+S.pix/100), live:!!a.cy, how:`${a.cy?'':a.n+' no publica su tasa, así que es un estimado. '}Tus dólares (${ars(uv)} c/u, dólar ${USDV[S.usdVal]}) se convierten a R$ ${fmt(bpu,3)} cada uno, más ${fmt(S.pix,1)}% estimado de la app.`};
     const x = a.cy && R.usdtArs && R.usdtArs[a.cy];
     if(x) return {pb:x/bpu*(1+S.pix/100), live:true, how:`${a.n} cotiza el dólar digital a ${ars(x)} ahora. Cada dólar se convierte a R$ ${fmt(bpu,3)} para el Pix, más ${fmt(S.pix,1)}% estimado.`};
     const base = (a.k==='prex' && R.banks && R.banks.prex) || R[a.base] || R.mep, p = a.x + S.pix;
